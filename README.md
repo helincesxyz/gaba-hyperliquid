@@ -59,9 +59,38 @@ npm run dev
 
 5. Open [http://localhost:3000](http://localhost:3000) to view the app.
 
+## Quick Start Guide
+
+### 🚀 **Ready to Trade? Follow these steps:**
+
+1. **Setup Wallet**
+   - Add Hyperliquid Testnet to MetaMask (details above)
+   - Connect wallet through Privy authentication
+
+2. **Get Testnet Tokens**
+   - Visit `https://app.hyperliquid-testnet.xyz`
+   - Use the faucet to get testnet USDC
+
+3. **Start Trading**
+   - Click "Trade on Hyperliquid" in the Perps tab
+   - Open some positions (BTC, ETH, SOL, etc.)
+   - Return to see your positions in the portfolio
+
+4. **Try Lending**
+   - Click "Lend on Hyperlend" in the Lending tab
+   - Supply assets to earn yield
+   - Check your lending positions in the portfolio
+
+5. **Multi-Wallet Testing**
+   - Click "Add Wallet" to connect additional wallets
+   - Each wallet gets its own expandable card
+   - Manage multiple portfolios simultaneously
+
+**You're all set!** 🎉 The app will show real testnet data and positions.
+
 ### Network Setup
 
-The app is configured to work with both Hyperliquid and Hyperlend testnets. Users will need to add these networks to their wallets:
+The app is configured to work with Hyperliquid testnet. Both Hyperliquid (perps/spot) and Hyperlend (lending) protocols run on the same network, so you only need to add one network to your wallet:
 
 **Hyperliquid Testnet:**
 - Network Name: `Hyperliquid Testnet`
@@ -70,14 +99,76 @@ The app is configured to work with both Hyperliquid and Hyperlend testnets. User
 - Currency Symbol: `USDC`
 - Block Explorer: `https://explorer.hyperliquid-testnet.xyz`
 
-**Hyperlend Testnet:**
-- Network Name: `Hyperlend Testnet`
-- RPC URL: `https://rpc.hyperlend.finance/testnet`
-- Chain ID: `998`
-- Currency Symbol: `USDC`
-- Block Explorer: `https://explorer.hyperlend.finance/testnet`
+Once connected to this network, you can seamlessly switch between Perps and Lending tabs without needing to change networks.
 
-The app includes a network switcher in the header to easily switch between networks for different protocol interactions.
+### Getting Testnet Tokens
+
+To actually trade and lend on the testnet, you'll need testnet USDC tokens:
+
+#### **Option 1: Hyperliquid Testnet Faucet**
+1. Visit the Hyperliquid testnet app: `https://app.hyperliquid-testnet.xyz`
+2. Connect your wallet to the testnet
+3. Look for a "Faucet" or "Get Testnet Tokens" button
+4. Request testnet USDC (usually 1000-10000 USDC per request)
+
+#### **Option 2: Community Channels**
+1. Join the [Hyperliquid Discord](https://discord.gg/hyperliquid)
+2. Navigate to testnet channels
+3. Ask for testnet faucet links or request tokens
+4. Follow community guidelines for token requests
+
+#### **Option 3: Bridge from Other Testnets** (if available)
+Some testnets support bridging from Ethereum testnets like Sepolia or Goerli. Check the Hyperliquid documentation for current bridge options.
+
+### Testing Workflow
+
+Once you have testnet tokens, here's how to test the full functionality:
+
+1. **Fund Your Wallet**
+   - Get testnet USDC using one of the methods above
+   - Ensure your wallet is connected to Hyperliquid Testnet (Chain ID 999)
+
+2. **Test Trading (Perps Tab)**
+   - Click "Trade on Hyperliquid" button in the Perps tab
+   - Open some perpetual positions (BTC-USD, ETH-USD, etc.)
+   - Close the embedded app and return to portfolio view
+   - Your new positions should appear in the Perps tab with real P&L
+
+3. **Test Lending (Lending Tab)**
+   - Click "Lend on Hyperlend" button in the Lending tab
+   - Supply some USDC or other assets to earn yield
+   - Optionally borrow against your supplied assets
+   - Close the embedded app and return to portfolio view
+   - Your lending positions should appear in the Lending tab
+
+4. **Monitor Portfolio**
+   - Watch real-time updates of your positions
+   - See live P&L calculations
+   - Add multiple wallets to test multi-wallet functionality
+
+**Note**: All transactions are on testnet, so they don't cost real money. The positions and P&L you see are based on real market data but use testnet tokens.
+
+### Troubleshooting
+
+#### **"No positions showing"**
+- Make sure you have testnet USDC in your wallet
+- Actually open positions using the embedded trading apps
+- Wait a few seconds and refresh - API data updates every 30 seconds
+
+#### **"Wallet connection issues"**
+- Ensure you're on Hyperliquid Testnet (Chain ID 999)
+- Try disconnecting and reconnecting your wallet
+- Clear browser cache if Privy has connection issues
+
+#### **"Trading buttons not working"**
+- Check browser console for iframe security errors
+- Some browsers block iframes - try a different browser
+- Ensure JavaScript is enabled
+
+#### **"Lending positions show as empty"**
+- Hyperlend positions are calculated from transaction history
+- If you just started, make some supply/borrow transactions first
+- API may take time to sync - check console for API logs
 
 ## Core Components
 

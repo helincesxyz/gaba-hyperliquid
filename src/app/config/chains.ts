@@ -22,24 +22,5 @@ export const hyperliquidTestnet = defineChain({
   testnet: true,
 })
 
-export const hyperlendTestnet = defineChain({
-  id: 998,
-  name: 'Hyperlend Testnet',
-  nativeCurrency: {
-    decimals: 18,
-    name: 'USDC',
-    symbol: 'USDC',
-  },
-  rpcUrls: {
-    default: {
-      http: ['https://rpc.hyperlend.finance/testnet'],
-    },
-  },
-  blockExplorers: {
-    default: {
-      name: 'Hyperlend Explorer',
-      url: 'https://explorer.hyperlend.finance/testnet',
-    },
-  },
-  testnet: true,
-})
+// Hyperlend runs on Hyperliquid network - same chain for both protocols
+export const hyperlendTestnet = hyperliquidTestnet
