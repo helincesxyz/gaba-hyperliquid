@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import HyperlendClient from '../services/hyperlend-client'
+import { EmbeddedHyperlend } from './EmbeddedHyperlend'
 
 interface LendingTabProps {
   address: string
@@ -25,6 +26,7 @@ export function LendingTab({ address }: LendingTabProps) {
   })
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [showEmbeddedApp, setShowEmbeddedApp] = useState(false)
 
   useEffect(() => {
     const fetchPositions = async () => {
@@ -97,15 +99,38 @@ export function LendingTab({ address }: LendingTabProps) {
 
   if (!hasPositions) {
     return (
-      <div className="text-center py-8">
-        <div className="text-gray-400 mb-2">No lending positions</div>
-        <div className="text-gray-500 text-sm">Your Hyperlend positions will appear here</div>
-      </div>
+      <>
+        <div className="text-center py-8">
+          <div className="text-gray-400 mb-4">No lending positions</div>
+          <div className="text-gray-500 text-sm mb-6">Your Hyperlend positions will appear here</div>
+          <button
+            onClick={() => setShowEmbeddedApp(true)}
+            className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors"
+          >
+            Start Lending on Hyperlend
+          </button>
+        </div>
+        
+        {showEmbeddedApp && (
+          <EmbeddedHyperlend onClose={() => setShowEmbeddedApp(false)} />
+        )}
+      </>
     )
   }
 
   return (
-    <div className="space-y-6">
+    <>
+      <div className="space-y-6">
+        {/* Lend button */}
+        <div className="flex justify-between items-center">
+          <h4 className="text-white font-medium">Your Positions</h4>
+          <button
+            onClick={() => setShowEmbeddedApp(true)}
+            className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+          >
+            Lend on Hyperlend
+          </button>
+        </div>
       {/* Supplied Positions */}
       {positions.supplied.length > 0 && (
         <div>
@@ -177,6 +202,11 @@ export function LendingTab({ address }: LendingTabProps) {
           </div>
         </div>
       )}
-    </div>
+      </div>
+      
+      {showEmbeddedApp && (
+        <EmbeddedHyperlend onClose={() => setShowEmbeddedApp(false)} />
+      )}
+    </>
   )
 }
