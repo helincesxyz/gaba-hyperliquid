@@ -1,31 +1,31 @@
-# GABA Hyperliquid
+# GABA
 
-A multi-wallet portfolio manager for Hyperliquid that shows both HyperCore (perps/spot) and HyperEVM positions in a sleek dark-themed interface.
+A professional multi-wallet portfolio manager for Hyperliquid and Hyperlend with expandable wallet cards and tabbed position views.
 
 ## Features
 
 - 🌐 **Multi-wallet support** with Privy authentication
-- 📊 **Real-time portfolio tracking** across HyperCore and HyperEVM
-- 💹 **Live PnL calculations** with color-coded profit/loss indicators
-- 🎯 **Position management** for both perpetual and spot assets
+- 📊 **Expandable wallet cards** showing account value and total P&L
+- 💹 **Tabbed position views** - Perps (Hyperliquid) and Lending (Hyperlend)
+- 🎯 **Professional trading interface** with position management
 - 🔄 **Auto-refreshing data** every 30 seconds
 - 📱 **Responsive design** optimized for all devices
-- 🌙 **Dark theme** for comfortable viewing
+- 🌙 **Clean dark theme** with green/red P&L indicators
 
 ## Tech Stack
 
-- **Frontend**: Next.js 14 with TypeScript
-- **Styling**: Tailwind CSS
+- **Frontend**: Next.js 15 with TypeScript
+- **Styling**: Tailwind CSS v4
 - **Wallet Integration**: Privy + Wagmi + Viem
-- **Data Fetching**: React Query
-- **HyperCore API**: Official Hyperliquid SDK
-- **HyperEVM**: Chain ID 999 (Testnet)
+- **Data Fetching**: React Query (TanStack Query)
+- **APIs**: Custom lightweight clients for Hyperliquid & Hyperlend
+- **Icons**: Heroicons React
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18.17+ (recommended: 18.18+ or 20+)
+- Node.js 20+ (required for Next.js 15)
 - npm or yarn
 - A Privy app ID (sign up at [privy.io](https://privy.io))
 
@@ -61,32 +61,42 @@ npm run dev
 
 ## Core Components
 
-### Wallet Connection
-- Connect multiple wallets using Privy
-- Support for MetaMask, WalletConnect, and embedded wallets
-- Add/remove wallet functionality
+### Expandable Wallet Cards
+- **Wallet overview** with name, address, total value, and P&L
+- **Click to expand** revealing detailed position data
+- **Color-coded P&L** (green for profit, red for loss)
+- **Professional card design** with hover effects
 
-### Portfolio Dashboard
-- **Total account value** across all connected wallets
-- **Real-time PnL tracking** with green/red indicators
-- **Position overview** showing all active trades
+### Tabbed Position Views
+**Perps Tab (Hyperliquid)**:
+- Trading positions table with coin, size, value, entry, mark price
+- Real-time P&L and ROE calculations
+- Position management actions
+- Dark theme with alternating row colors
 
-### HyperCore Integration
-- Fetch perpetual positions via HyperLiquid API
-- Display spot balances and available funds
-- Calculate total account value and unrealized PnL
-- Real-time price updates
+**Lending Tab (Hyperlend)**:
+- Supplied positions with APR and amounts
+- Borrowed positions with interest rates
+- Supply/Borrow action buttons
+- Token icons and clean lending interface
 
-### HyperEVM Integration
-- Connect to HyperEVM RPC (Chain ID 999)
-- Show HYPE token balance
-- Support for ERC20 tokens and DeFi protocols
+### Modern UI Design
+- **Clean dark theme** with professional styling
+- **GABA header** with wallet connection
+- **Responsive layout** for all screen sizes
+- **Smooth animations** and hover effects
 
 ## API Integration
 
-The app integrates with:
-- **HyperLiquid Testnet API**: `https://api.hyperliquid-testnet.xyz/info`
-- **HyperEVM RPC**: `https://rpc.hyperliquid-testnet.xyz/evm`
+The app uses custom lightweight API clients for:
+- **Hyperliquid API**: `https://api.hyperliquid-testnet.xyz/info`
+  - `clearinghouseState` - Get perpetual positions
+  - `spotClearinghouseState` - Get spot balances
+  - `meta` - Get asset information
+- **Hyperlend API**: `https://api.hyperlend.finance`
+  - `getUserPositions` - Get lending/borrowing positions
+  - `getMarkets` - Get available lending markets
+  - `getHistoricalNetWorth` - Get portfolio history
 
 ## Development
 
@@ -102,11 +112,13 @@ src/
 ```
 
 ### Key Files
-- `services/hyperliquid.ts` - HyperCore API integration
+- `services/hyperliquid-client.ts` - Custom Hyperliquid API client
+- `services/hyperlend-client.ts` - Custom Hyperlend API client
+- `services/hyperliquid.ts` - Portfolio data service layer
 - `hooks/useHyperliquid.ts` - React Query hooks for data fetching
-- `components/PortfolioOverview.tsx` - Main portfolio display
-- `components/PositionsList.tsx` - Position management interface
-- `components/WalletCard.tsx` - Wallet connection UI
+- `components/WalletPortfolioCard.tsx` - Main expandable wallet card
+- `components/PerpsTab.tsx` - Trading positions table
+- `components/LendingTab.tsx` - Lending positions interface
 
 ### Build and Deploy
 
