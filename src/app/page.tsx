@@ -5,17 +5,16 @@ import { useAccount } from 'wagmi'
 import { WalletCard } from './components/WalletCard'
 import { PortfolioOverview } from './components/PortfolioOverview'
 import { PositionsList } from './components/PositionsList'
+import { StatsCard } from './components/StatsCard'
+import { Footer } from './components/Footer'
+import { FullPageLoader } from './components/LoadingSpinner'
 
 export default function Home() {
   const { ready, authenticated, login, logout, user } = usePrivy()
   const { address } = useAccount()
 
   if (!ready) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-lg">Loading...</div>
-      </div>
-    )
+    return <FullPageLoader />
   }
 
   if (!authenticated) {
@@ -71,9 +70,12 @@ export default function Home() {
 
           <div className="space-y-6">
             <WalletCard />
+            <StatsCard address={address} />
           </div>
         </div>
       </main>
+      
+      <Footer />
     </div>
   )
 }

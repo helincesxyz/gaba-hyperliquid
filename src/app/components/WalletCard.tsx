@@ -2,15 +2,33 @@
 
 import { usePrivy, useWallets } from '@privy-io/react-auth'
 import { useAccount, useBalance } from 'wagmi'
+import { useAccountValue } from '../hooks/useHyperliquid'
+import { hyperliquidService } from '../services/hyperliquid'
 
 export function WalletCard() {
-  const { user } = usePrivy()
+  const { user, linkWallet } = usePrivy()
   const { wallets } = useWallets()
   const { address } = useAccount()
-  const { data: balance } = useBalance({
+  const { data: balance, refetch: refetchBalance } = useBalance({
     address,
     chainId: 999,
   })
+  const { data: accountValue, refetch: refetchAccountValue } = useAccountValue(address)
+
+  const handleAddWallet = async () => {
+    try {
+      await linkWallet()
+    } catch (error) {
+      console.error('Failed to add wallet:', error)
+    }
+  }
+
+  const handleRefresh = async () => {
+    await Promise.all([
+      refetchBalance(),
+      refetchAccountValue(),
+    ])
+  }
 
   return (
     <div className="bg-gray-900 rounded-lg p-6 border border-gray-800">
@@ -23,24 +41,35 @@ export function WalletCard() {
             className="bg-gray-800 rounded-lg p-4 border border-gray-700"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="font-medium">{wallet.walletClientType}</span>
+              <span className="font-medium capitalize">{wallet.walletClientType}</span>
               <span className="text-sm text-green-500">Connected</span>
             </div>
             
-            <div className="text-sm text-gray-400 mb-2">
+            <div className="text-sm text-gray-400 mb-3">
               {wallet.address.slice(0, 6)}...{wallet.address.slice(-4)}
             </div>
             
-            <div className="grid grid-cols-2 gap-2 text-sm">
-              <div>
-                <p className="text-gray-500">HYPE Balance</p>
-                <p className="font-medium">
-                  {balance ? `${Number(balance.formatted).toFixed(4)} HYPE` : 'Loading...'}
-                </p>
+            <div className="space-y-2 text-sm">
+              <div className="flex justify-between">
+                <span className="text-gray-500">HYPE Balance:</span>
+                <span className="font-medium">
+                  {balance ? `${Number(balance.formatted).toFixed(4)}` : 'Loading...'}
+                </span>
               </div>
-              <div>
-                <p className="text-gray-500">Network</p>
-                <p className="font-medium">HL Testnet</p>
+              
+              <div className="flex justify-between">
+                <span className="text-gray-500">Portfolio Value:</span>
+                <span className="font-medium">
+                  {accountValue !== undefined 
+                    ? hyperliquidService.formatCurrency(accountValue)
+                    : 'Loading...'
+                  }
+                </span>
+              </div>
+              
+              <div className="flex justify-between">
+                <span className="text-gray-500">Network:</span>
+                <span className="font-medium">HL Testnet</span>
               </div>
             </div>
           </div>
@@ -54,10 +83,16 @@ export function WalletCard() {
       </div>
       
       <div className="mt-4 space-y-2">
-        <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg transition-colors">
+        <button 
+          onClick={handleAddWallet}
+          className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg transition-colors"
+        >
           Add Wallet
         </button>
-        <button className="w-full bg-gray-800 hover:bg-gray-700 text-white py-2 px-4 rounded-lg transition-colors">
+        <button 
+          onClick={handleRefresh}
+          className="w-full bg-gray-800 hover:bg-gray-700 text-white py-2 px-4 rounded-lg transition-colors"
+        >
           Refresh Balances
         </button>
       </div>
