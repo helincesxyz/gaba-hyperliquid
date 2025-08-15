@@ -112,7 +112,6 @@ class HyperlendClient {
     })
   }
 
-  // Mock data for development - replace with actual user positions when API supports it
   async getUserPositions(address: string): Promise<{
     supplied: Array<{
       token: string
@@ -130,37 +129,71 @@ class HyperlendClient {
     }>
   }> {
     try {
-      // In a real implementation, this would fetch actual user positions
-      // For now, return mock data based on markets
-      const markets = await this.getMarkets()
+      console.log(`Fetching Hyperlend positions for address: ${address}`)
       
-      // Mock some positions for demonstration
-      return {
-        supplied: [
-          {
-            token: 'USDC',
-            name: 'USD Coin',
-            apr: 1.4,
-            amount: 5000,
-          },
-          {
-            token: 'ETH',
-            name: 'Ethereum',
-            apr: 3.1,
-            amount: 12000,
-          }
-        ],
-        borrowed: [
-          {
-            token: 'USDC',
-            name: 'USD Coin',
-            apr: 5.2,
-            amount: 10000,
-          }
-        ]
-      }
+      // Get user transaction history to calculate positions
+      const [transactions, valueChange, markets] = await Promise.all([
+        this.getUserTransactionHistory(address, 1000),
+        this.getUserValueChange(address),
+        this.getMarkets()
+      ])
+
+      console.log('Hyperlend data:', { transactions, valueChange, markets })
+
+      // Calculate net positions from transactions
+      const positions: Record<string, { supplied: number; borrowed: number }> = {}
+
+      transactions.forEach(tx => {
+        if (!positions[tx.token]) {
+          positions[tx.token] = { supplied: 0, borrowed: 0 }
+        }
+
+        switch (tx.type) {
+          case 'supply':
+            positions[tx.token].supplied += tx.amount
+            break
+          case 'withdraw':
+            positions[tx.token].supplied -= tx.amount
+            break
+          case 'borrow':
+            positions[tx.token].borrowed += tx.amount
+            break
+          case 'repay':
+            positions[tx.token].borrowed -= tx.amount
+            break
+        }
+      })
+
+      // Convert to display format
+      const supplied: Array<{ token: string; name: string; apr: number; amount: number }> = []
+      const borrowed: Array<{ token: string; name: string; apr: number; amount: number }> = []
+
+      Object.entries(positions).forEach(([token, pos]) => {
+        const market = markets.find(m => m.token === token)
+        
+        if (pos.supplied > 0) {
+          supplied.push({
+            token,
+            name: market?.name || token,
+            apr: market?.supplyApr || 0,
+            amount: pos.supplied
+          })
+        }
+
+        if (pos.borrowed > 0) {
+          borrowed.push({
+            token,
+            name: market?.name || token,
+            apr: market?.borrowApr || 0,
+            amount: pos.borrowed
+          })
+        }
+      })
+
+      return { supplied, borrowed }
     } catch (error) {
       console.error('Error fetching user positions:', error)
+      // Return empty positions instead of mock data
       return {
         supplied: [],
         borrowed: []
