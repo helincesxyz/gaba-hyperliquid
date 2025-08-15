@@ -37,15 +37,35 @@ class HyperliquidService {
 
   async getPortfolioData(address: string): Promise<PortfolioData | null> {
     try {
+      console.log(`Getting portfolio data for address: ${address}`)
+      
       // Fetch clearinghouse state (perp positions)
       const clearinghouseState = await this.client.clearinghouseState(address)
+      console.log('Clearinghouse state response:', clearinghouseState)
 
       // Fetch spot balances
       const spotBalances = await this.client.spotClearinghouseState(address)
+      console.log('Spot balances response:', spotBalances)
+
+      const defaultClearinghouse = {
+        assetPositions: [],
+        marginSummary: {
+          accountValue: '0',
+          totalNtlPos: '0',
+          totalRawUsd: '0'
+        }
+      }
+
+      // Handle the API response structure properly
+      const processedClearinghouse = clearinghouseState && Object.keys(clearinghouseState).length > 0 
+        ? clearinghouseState 
+        : defaultClearinghouse
+
+      const processedSpotBalances = spotBalances?.balances || []
 
       return {
-        clearinghouseState,
-        spotBalances: spotBalances?.balances || []
+        clearinghouseState: processedClearinghouse as any,
+        spotBalances: processedSpotBalances
       }
     } catch (error) {
       console.error('Error fetching portfolio data:', error)

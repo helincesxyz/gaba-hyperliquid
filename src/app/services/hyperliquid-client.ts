@@ -29,17 +29,19 @@ class HyperliquidClient {
       })
 
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`)
+        console.warn(`API request failed: ${response.status} ${response.statusText}`)
+        return {} as T // Return empty object instead of throwing
       }
 
       return await response.json()
     } catch (error) {
-      console.error('API request failed:', error)
-      throw error
+      console.warn('API request failed:', error)
+      return {} as T // Return empty object instead of throwing
     }
   }
 
   async clearinghouseState(user: string) {
+    console.log(`Fetching clearinghouse state for ${user}`)
     return this.makeRequest({
       type: 'clearinghouseState',
       user,
@@ -47,6 +49,7 @@ class HyperliquidClient {
   }
 
   async spotClearinghouseState(user: string) {
+    console.log(`Fetching spot clearinghouse state for ${user}`)
     return this.makeRequest({
       type: 'spotClearinghouseState', 
       user,
@@ -59,7 +62,7 @@ class HyperliquidClient {
     try {
       const meta = await this.makeRequest({
         type: 'meta'
-      })
+      }) as any
       return meta?.universe || []
     } catch (error) {
       console.error('Error fetching assets:', error)

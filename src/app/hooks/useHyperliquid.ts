@@ -39,3 +39,18 @@ export function useAllAssets() {
     refetchInterval: 5 * 60 * 1000,
   })
 }
+
+// Combined hook for convenience
+export function useHyperliquid(address?: string) {
+  const portfolioQuery = usePortfolioData(address)
+  const accountValueQuery = useAccountValue(address)
+  const totalPnLQuery = useTotalPnL(address)
+
+  return {
+    portfolioData: portfolioQuery.data,
+    accountValue: accountValueQuery.data || 0,
+    totalPnL: totalPnLQuery.data || 0,
+    isLoading: portfolioQuery.isLoading || accountValueQuery.isLoading || totalPnLQuery.isLoading,
+    error: portfolioQuery.error || accountValueQuery.error || totalPnLQuery.error,
+  }
+}
