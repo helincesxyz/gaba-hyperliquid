@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ExternalLinkIcon, XMarkIcon } from '@heroicons/react/24/outline'
+import { ArrowTopRightOnSquareIcon, XMarkIcon } from '@heroicons/react/24/outline'
 
 interface EmbeddedHyperliquidProps {
   onClose?: () => void
@@ -35,7 +35,7 @@ export function EmbeddedHyperliquid({ onClose }: EmbeddedHyperliquidProps) {
               className="p-2 text-gray-400 hover:text-white transition-colors"
               title="Open in new tab"
             >
-              <ExternalLinkIcon className="w-5 h-5" />
+              <ArrowTopRightOnSquareIcon className="w-5 h-5" />
             </a>
             {onClose && (
               <button
