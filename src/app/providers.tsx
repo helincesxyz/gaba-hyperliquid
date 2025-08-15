@@ -10,10 +10,9 @@ import { createConfig } from 'wagmi'
 const queryClient = new QueryClient()
 
 const wagmiConfig = createConfig({
-  chains: [hyperliquidTestnet, hyperlendTestnet],
+  chains: [hyperliquidTestnet],
   transports: {
     [hyperliquidTestnet.id]: http('https://rpc.hyperliquid-testnet.xyz/evm'),
-    [hyperlendTestnet.id]: http('https://rpc.hyperlend.finance/testnet'),
   },
 })
 

@@ -61,7 +61,7 @@ npm run dev
 
 ### Network Setup
 
-The app is configured to work with both Hyperliquid and Hyperlend testnets. Users will need to add these networks to their wallets:
+The app is configured to work with Hyperliquid testnet. Both Hyperliquid (perps/spot) and Hyperlend (lending) protocols run on the same network, so you only need to add one network to your wallet:
 
 **Hyperliquid Testnet:**
 - Network Name: `Hyperliquid Testnet`
@@ -70,14 +70,7 @@ The app is configured to work with both Hyperliquid and Hyperlend testnets. User
 - Currency Symbol: `USDC`
 - Block Explorer: `https://explorer.hyperliquid-testnet.xyz`
 
-**Hyperlend Testnet:**
-- Network Name: `Hyperlend Testnet`
-- RPC URL: `https://rpc.hyperlend.finance/testnet`
-- Chain ID: `998`
-- Currency Symbol: `USDC`
-- Block Explorer: `https://explorer.hyperlend.finance/testnet`
-
-The app includes a network switcher in the header to easily switch between networks for different protocol interactions.
+Once connected to this network, you can seamlessly switch between Perps and Lending tabs without needing to change networks.
 
 ## Core Components
 
