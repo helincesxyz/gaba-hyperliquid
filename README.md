@@ -59,6 +59,26 @@ npm run dev
 
 5. Open [http://localhost:3000](http://localhost:3000) to view the app.
 
+### Network Setup
+
+The app is configured to work with both Hyperliquid and Hyperlend testnets. Users will need to add these networks to their wallets:
+
+**Hyperliquid Testnet:**
+- Network Name: `Hyperliquid Testnet`
+- RPC URL: `https://rpc.hyperliquid-testnet.xyz/evm`
+- Chain ID: `999`
+- Currency Symbol: `USDC`
+- Block Explorer: `https://explorer.hyperliquid-testnet.xyz`
+
+**Hyperlend Testnet:**
+- Network Name: `Hyperlend Testnet`
+- RPC URL: `https://rpc.hyperlend.finance/testnet`
+- Chain ID: `998`
+- Currency Symbol: `USDC`
+- Block Explorer: `https://explorer.hyperlend.finance/testnet`
+
+The app includes a network switcher in the header to easily switch between networks for different protocol interactions.
+
 ## Core Components
 
 ### Expandable Wallet Cards
