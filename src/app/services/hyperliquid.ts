@@ -1,4 +1,4 @@
-import { Hyperliquid } from 'hyperliquid'
+import HyperliquidClient from './hyperliquid-client'
 
 export interface AssetPosition {
   coin: string
@@ -29,25 +29,19 @@ export interface PortfolioData {
 }
 
 class HyperliquidService {
-  private info: any
+  private client: HyperliquidClient
 
   constructor() {
-    this.info = new Hyperliquid({
-      testnet: true
-    }).info
+    this.client = new HyperliquidClient(true) // testnet = true
   }
 
   async getPortfolioData(address: string): Promise<PortfolioData | null> {
     try {
       // Fetch clearinghouse state (perp positions)
-      const clearinghouseState = await this.info.clearinghouseState({
-        user: address
-      })
+      const clearinghouseState = await this.client.clearinghouseState(address)
 
       // Fetch spot balances
-      const spotBalances = await this.info.spotClearinghouseState({
-        user: address
-      })
+      const spotBalances = await this.client.spotClearinghouseState(address)
 
       return {
         clearinghouseState,
@@ -94,7 +88,7 @@ class HyperliquidService {
 
   async getAllAssets(): Promise<any[]> {
     try {
-      return await this.info.allAssets()
+      return await this.client.allAssets()
     } catch (error) {
       console.error('Error fetching all assets:', error)
       return []
