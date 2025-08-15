@@ -1,10 +1,14 @@
 'use client'
 
 import { usePrivy } from '@privy-io/react-auth'
+import { useAccount } from 'wagmi'
 import { WalletCard } from './components/WalletCard'
+import { PortfolioOverview } from './components/PortfolioOverview'
+import { PositionsList } from './components/PositionsList'
 
 export default function Home() {
   const { ready, authenticated, login, logout, user } = usePrivy()
+  const { address } = useAccount()
 
   if (!ready) {
     return (
@@ -61,26 +65,8 @@ export default function Home() {
       <main className="space-y-6">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-gray-900 rounded-lg p-6 border border-gray-800">
-              <h2 className="text-xl font-semibold mb-4">Portfolio Overview</h2>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-gray-800 rounded-lg p-4">
-                  <p className="text-gray-400 text-sm">Total Value</p>
-                  <p className="text-2xl font-bold">$0.00</p>
-                </div>
-                <div className="bg-gray-800 rounded-lg p-4">
-                  <p className="text-gray-400 text-sm">24h PnL</p>
-                  <p className="text-2xl font-bold text-gray-500">$0.00</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-gray-900 rounded-lg p-6 border border-gray-800">
-              <h2 className="text-xl font-semibold mb-4">Positions</h2>
-              <div className="text-center py-8 text-gray-500">
-                No positions found. Connect a wallet to view your portfolio.
-              </div>
-            </div>
+            <PortfolioOverview address={address} />
+            <PositionsList address={address} />
           </div>
 
           <div className="space-y-6">
