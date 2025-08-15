@@ -2,11 +2,11 @@ import { defineChain } from 'viem'
 
 export const hyperliquidTestnet = defineChain({
   id: 999,
-  name: 'HyperLiquid Testnet',
+  name: 'Hyperliquid Testnet',
   nativeCurrency: {
     decimals: 18,
-    name: 'HYPE',
-    symbol: 'HYPE',
+    name: 'USDC',
+    symbol: 'USDC',
   },
   rpcUrls: {
     default: {
@@ -15,8 +15,31 @@ export const hyperliquidTestnet = defineChain({
   },
   blockExplorers: {
     default: {
-      name: 'HyperLiquid Explorer',
+      name: 'Hyperliquid Explorer',
       url: 'https://explorer.hyperliquid-testnet.xyz',
     },
   },
+  testnet: true,
+})
+
+export const hyperlendTestnet = defineChain({
+  id: 998,
+  name: 'Hyperlend Testnet',
+  nativeCurrency: {
+    decimals: 18,
+    name: 'USDC',
+    symbol: 'USDC',
+  },
+  rpcUrls: {
+    default: {
+      http: ['https://rpc.hyperlend.finance/testnet'],
+    },
+  },
+  blockExplorers: {
+    default: {
+      name: 'Hyperlend Explorer',
+      url: 'https://explorer.hyperlend.finance/testnet',
+    },
+  },
+  testnet: true,
 })

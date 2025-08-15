@@ -3,6 +3,7 @@
 import { usePrivy } from '@privy-io/react-auth'
 import { useState } from 'react'
 import { WalletPortfolioCard } from './components/WalletPortfolioCard'
+import { NetworkSwitcher } from './components/NetworkSwitcher'
 import { FullPageLoader } from './components/LoadingSpinner'
 
 export default function Home() {
@@ -47,6 +48,7 @@ export default function Home() {
           </h1>
           
           <div className="flex items-center gap-4">
+            <NetworkSwitcher />
             <span className="text-gray-400 text-sm">
               {user?.email?.address || user?.wallet?.address}
             </span>
