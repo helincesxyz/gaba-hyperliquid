@@ -103,31 +103,51 @@ export function PerpsTab({ address }: PerpsTabProps) {
           </thead>
           <tbody>
             {positions.map((position: any, index: number) => {
-              const pnl = formatPnL(position.unrealizedPnl || '0')
-              const roe = formatPercentage(position.returnOnEquity || '0')
+              // Debug log each position
+              console.log(`Position ${index}:`, position)
+              
+              // Extract the actual position data from nested structure
+              const posData = position.position || position
+              
+              // Try different field names for the data
+              const coin = posData.coin || posData.asset || posData.symbol || posData.currency || 'Unknown'
+              const size = posData.szi || posData.size || posData.amount || posData.qty || '0'
+              const positionValue = posData.positionValue || posData.value || posData.notional || posData.usdValue || '0'
+              const entryPrice = posData.entryPx || posData.entryPrice || posData.avgPrice || posData.entry || '0'
+              const unrealizedPnl = posData.unrealizedPnl || posData.pnl || posData.unrealized || posData.profit || '0'
+              const roe = posData.returnOnEquity || posData.roe || posData.roiPercent || posData.pnlPercent || '0'
+              
+              const pnl = formatPnL(unrealizedPnl)
+              const roeFormatted = formatPercentage(roe)
               const isEven = index % 2 === 0
               
               return (
                 <tr 
-                  key={position.coin} 
+                  key={coin !== 'Unknown' ? coin : `position-${index}`} 
                   className={`border-b border-gray-800 ${isEven ? 'bg-gray-800' : 'bg-gray-850'}`}
                 >
                   <td className="py-4 px-4">
                     <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 bg-gray-600 rounded-full flex items-center justify-center text-xs text-white">
-                        {position.coin.charAt(0)}
+                      <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs text-white font-semibold ${
+                        coin === 'ETH' ? 'bg-purple-500' :
+                        coin === 'SOL' ? 'bg-green-500' :
+                        coin === 'BTC' ? 'bg-orange-500' :
+                        coin === 'USDC' ? 'bg-blue-500' :
+                        'bg-gray-600'
+                      }`}>
+                        {coin && coin !== 'Unknown' ? coin.charAt(0).toUpperCase() : '?'}
                       </div>
-                      <span className="text-white font-medium">{position.coin}</span>
+                      <span className="text-white font-medium">{coin}</span>
                     </div>
                   </td>
                   <td className="py-4 px-4 text-right text-white">
-                    {parseFloat(position.szi || '0').toFixed(4)}
+                    {parseFloat(size).toFixed(4)}
                   </td>
                   <td className="py-4 px-4 text-right text-white">
-                    {formatCurrency(position.positionValue || '0')}
+                    {formatCurrency(positionValue)}
                   </td>
                   <td className="py-4 px-4 text-right text-gray-300">
-                    {formatCurrency(position.entryPx || '0')}
+                    {formatCurrency(entryPrice)}
                   </td>
                   <td className="py-4 px-4 text-right text-gray-300">
                     -
@@ -135,11 +155,17 @@ export function PerpsTab({ address }: PerpsTabProps) {
                   <td className={`py-4 px-4 text-right font-medium ${pnl.className}`}>
                     {pnl.formatted}
                   </td>
-                  <td className={`py-4 px-4 text-right font-medium ${roe.className}`}>
-                    {roe.formatted}
+                  <td className={`py-4 px-4 text-right font-medium ${roeFormatted.className}`}>
+                    {roeFormatted.formatted}
                   </td>
                   <td className="py-4 px-4 text-right">
-                    <button className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm transition-colors">
+                    <button 
+                      onClick={() => {
+                        const hyperliquidUrl = `https://app.hyperliquid-testnet.xyz/trade/${coin}`
+                        window.open(hyperliquidUrl, '_blank', 'noopener,noreferrer')
+                      }}
+                      className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm transition-colors"
+                    >
                       Manage
                     </button>
                   </td>

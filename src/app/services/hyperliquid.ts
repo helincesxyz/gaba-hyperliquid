@@ -41,11 +41,11 @@ class HyperliquidService {
       
       // Fetch clearinghouse state (perp positions)
       const clearinghouseState = await this.client.clearinghouseState(address)
-      console.log('Clearinghouse state response:', clearinghouseState)
+      console.log('Raw clearinghouse state response:', JSON.stringify(clearinghouseState, null, 2))
 
       // Fetch spot balances
       const spotBalances = await this.client.spotClearinghouseState(address)
-      console.log('Spot balances response:', spotBalances)
+      console.log('Raw spot balances response:', JSON.stringify(spotBalances, null, 2))
 
       const defaultClearinghouse = {
         assetPositions: [],
@@ -57,11 +57,54 @@ class HyperliquidService {
       }
 
       // Handle the API response structure properly
-      const processedClearinghouse = clearinghouseState && Object.keys(clearinghouseState).length > 0 
-        ? clearinghouseState 
-        : defaultClearinghouse
+      let processedClearinghouse = defaultClearinghouse
+
+      if (clearinghouseState && Object.keys(clearinghouseState).length > 0) {
+        console.log('Processing clearinghouse state with keys:', Object.keys(clearinghouseState))
+        
+        // Try to extract positions from various possible response structures
+        let assetPositions = []
+        let marginSummary = {
+          accountValue: '0',
+          totalNtlPos: '0',
+          totalRawUsd: '0'
+        }
+
+        // Check different possible structures
+        if (clearinghouseState.assetPositions) {
+          assetPositions = clearinghouseState.assetPositions
+        } else if (Array.isArray(clearinghouseState)) {
+          assetPositions = clearinghouseState
+        } else if (clearinghouseState.positions) {
+          assetPositions = clearinghouseState.positions
+        } else if (clearinghouseState.data && clearinghouseState.data.assetPositions) {
+          assetPositions = clearinghouseState.data.assetPositions
+        }
+
+        // Check for margin summary
+        if (clearinghouseState.marginSummary) {
+          marginSummary = clearinghouseState.marginSummary
+        } else if (clearinghouseState.margin) {
+          marginSummary = clearinghouseState.margin
+        } else if (clearinghouseState.summary) {
+          marginSummary = clearinghouseState.summary
+        }
+
+        console.log('Extracted positions:', assetPositions)
+        console.log('Extracted margin summary:', marginSummary)
+
+        processedClearinghouse = {
+          assetPositions: assetPositions || [],
+          marginSummary: marginSummary
+        }
+      }
 
       const processedSpotBalances = spotBalances?.balances || []
+
+      console.log('Final processed data:', {
+        clearinghouseState: processedClearinghouse,
+        spotBalances: processedSpotBalances
+      })
 
       return {
         clearinghouseState: processedClearinghouse as any,

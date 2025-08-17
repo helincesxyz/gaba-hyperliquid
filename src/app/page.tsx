@@ -1,7 +1,6 @@
 'use client'
 
 import { usePrivy } from '@privy-io/react-auth'
-import { useState } from 'react'
 import { WalletPortfolioCard } from './components/WalletPortfolioCard'
 import { FullPageLoader } from './components/LoadingSpinner'
 

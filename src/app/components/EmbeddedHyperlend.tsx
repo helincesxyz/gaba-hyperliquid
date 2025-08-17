@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { usePrivy } from '@privy-io/react-auth'
 import { ArrowTopRightOnSquareIcon, XMarkIcon } from '@heroicons/react/24/outline'
 
 interface EmbeddedHyperlendProps {
@@ -9,8 +10,25 @@ interface EmbeddedHyperlendProps {
 
 export function EmbeddedHyperlend({ onClose }: EmbeddedHyperlendProps) {
   const [isLoading, setIsLoading] = useState(true)
+  const [iframeUrl, setIframeUrl] = useState('')
+  const { user } = usePrivy()
 
   const hyperlendTestnetUrl = 'https://app.hyperlend.finance'
+
+  useEffect(() => {
+    // Get the connected wallet address
+    const wallet = user?.linkedAccounts?.find(account => 
+      account.type === 'wallet' || account.type === 'smart_wallet'
+    )
+    
+    if (wallet?.address) {
+      // For now, just use the base URL since Hyperlend doesn't support wallet injection via URL
+      // The user will need to connect their wallet manually in the iframe
+      setIframeUrl(hyperlendTestnetUrl)
+    } else {
+      setIframeUrl(hyperlendTestnetUrl)
+    }
+  }, [user])
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
@@ -61,24 +79,30 @@ export function EmbeddedHyperlend({ onClose }: EmbeddedHyperlendProps) {
 
         {/* Embedded iframe */}
         <div className="flex-1 relative">
-          <iframe
-            src={hyperlendTestnetUrl}
-            className="w-full h-full border-0"
-            onLoad={() => setIsLoading(false)}
-            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation"
-            title="Hyperlend Lending Interface"
-          />
+          {iframeUrl ? (
+            <iframe
+              src={iframeUrl}
+              className="w-full h-full border-0"
+              onLoad={() => setIsLoading(false)}
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation"
+              title="Hyperlend Lending Interface"
+            />
+          ) : (
+            <div className="flex items-center justify-center h-full">
+              <div className="text-gray-400">Loading...</div>
+            </div>
+          )}
         </div>
 
         {/* Footer */}
         <div className="p-3 border-t border-gray-700 bg-gray-800">
           <div className="flex items-center justify-between text-sm">
             <div className="text-gray-400">
-              Lending on Hyperlend - Your positions will appear in the Lending tab
+              Lending on Hyperlend - You'll need to connect your wallet ({user?.linkedAccounts?.find(account => account.type === 'wallet' || account.type === 'smart_wallet')?.address?.slice(0, 6)}...{user?.linkedAccounts?.find(account => account.type === 'wallet' || account.type === 'smart_wallet')?.address?.slice(-4)}) manually in the iframe
             </div>
             <div className="flex items-center gap-1">
-              <div className="w-2 h-2 bg-green-400 rounded-full"></div>
-              <span className="text-green-400 text-xs">Connected</span>
+              <div className="w-2 h-2 bg-yellow-400 rounded-full"></div>
+              <span className="text-yellow-400 text-xs">Manual Connect Required</span>
             </div>
           </div>
         </div>
