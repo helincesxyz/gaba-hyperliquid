@@ -143,7 +143,10 @@ class HyperlendClient {
       // Calculate net positions from transactions
       const positions: Record<string, { supplied: number; borrowed: number }> = {}
 
-      transactions.forEach(tx => {
+      // Ensure transactions is an array before processing
+      const transactionsArray = Array.isArray(transactions) ? transactions : []
+      
+      transactionsArray.forEach(tx => {
         if (!positions[tx.token]) {
           positions[tx.token] = { supplied: 0, borrowed: 0 }
         }

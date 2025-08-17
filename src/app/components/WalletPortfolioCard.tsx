@@ -151,6 +151,14 @@ export function WalletPortfolioCard() {
     )
   }
 
+  if (!user) {
+    return (
+      <div className="bg-gray-800 border border-gray-700 rounded-lg p-6">
+        <p className="text-gray-400">No user data available</p>
+      </div>
+    )
+  }
+
   // Get all connected wallets from Privy
   const wallets = user?.linkedAccounts?.filter(account => 
     account.type === 'wallet' || account.type === 'smart_wallet'
