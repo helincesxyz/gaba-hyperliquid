@@ -55,10 +55,7 @@ npm run dev
      Note: Some UI images are missing, so while the backend data is right, less-known tokens might not be shown in the UI yet. Use ETH to test better.
 
 4. **Try Lending**
-   - Click "Lend on Hyperlend" in the Lending tab
-   - Supply assets to earn yield
-   - Check your lending positions in the portfolio
-     Note: As far as we tested, Hyperlend doesn't support the Tesnet tokens, so do not interact with your real assets. 
+   -  As far as we tested, Hyperlend doesn't support the Tesnet tokens, so do not interact with your real assets. 
 
 5. **Multi-Wallet Testing**
    - Click "Add Wallet" to connect additional wallets
